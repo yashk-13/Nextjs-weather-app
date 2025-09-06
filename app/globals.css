@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens with improved contrast ratios */
+  --background: oklch(1 0 0); /* #ffffff - Main background */
+  --foreground: oklch(0.2 0 0); /* #1f2937 - Main text color */
+  --card: oklch(0.98 0.02 195); /* #ecfeff - Message bubble background */
+  --card-foreground: oklch(0.25 0 0); /* #374151 - Message text color */
+  --popover: oklch(1 0 0); /* #ffffff - Popup background */
+  --popover-foreground: oklch(0.2 0 0); /* #1f2937 - Popup text color */
+  --primary: oklch(0.25 0.08 200); /* #0c4a6e - Darker primary for better contrast */
+  --primary-foreground: oklch(1 0 0); /* #ffffff - Text on primary elements */
+  --secondary: oklch(0.35 0 0); /* #475569 - Secondary text color */
+  --secondary-foreground: oklch(1 0 0); /* #ffffff - Text on secondary elements */
+  --muted: oklch(0.98 0 0); /* #f8fafc - Muted background */
+  --muted-foreground: oklch(0.25 0 0); /* #374151 - Muted text color */
+  --accent: oklch(0.45 0.15 270); /* #4338ca - Darker accent for better contrast */
+  --accent-foreground: oklch(1 0 0); /* #ffffff - Text on accent elements */
+  --destructive: oklch(0.55 0.15 15); /* #dc2626 - Destructive action color */
+  --destructive-foreground: oklch(1 0 0); /* #ffffff - Text on destructive elements */
+  --border: oklch(0.85 0 0); /* #d1d5db - Border color */
+  --input: oklch(0.98 0.02 195); /* #ecfeff - Input background */
+  --ring: oklch(0.45 0.15 270); /* #4338ca - Focus ring color */
+  --chart-1: oklch(0.6 0.15 200); /* #38bdf8 - Chart color 1 */
+  --chart-2: oklch(0.65 0.15 85); /* #fbbf24 - Chart color 2 */
+  --chart-3: oklch(0.6 0.15 140); /* #4ade80 - Chart color 3 */
+  --chart-4: oklch(0.55 0.15 280); /* #a855f7 - Chart color 4 */
+  --chart-5: oklch(0.6 0.15 330); /* #f472b6 - Chart color 5 */
+  --radius: 0.5rem; /* Border radius for bubbles */
+  --sidebar: oklch(1 0 0); /* #ffffff - Sidebar background */
+  --sidebar-foreground: oklch(0.25 0 0); /* #374151 - Sidebar text color */
+  --sidebar-primary: oklch(0.25 0.08 200); /* #0c4a6e - Sidebar primary color */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff - Text on sidebar primary elements */
+  --sidebar-accent: oklch(0.45 0.15 270); /* #4338ca - Sidebar accent color */
+  --sidebar-accent-foreground: oklch(1 0 0); /* #ffffff - Text on sidebar accent elements */
+  --sidebar-border: oklch(0.85 0 0); /* #d1d5db - Sidebar border color */
+  --sidebar-ring: oklch(0.45 0.15 270); /* #4338ca - Sidebar focus ring color */
+}
+
+.dark {
+  /* Updated dark mode tokens with improved contrast ratios */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.18 0.02 200);
+  --card-foreground: oklch(0.9 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.12 200); /* Lighter primary for dark mode contrast */
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.75 0.18 270); /* Lighter accent for dark mode contrast */
+  --accent-foreground: oklch(0.1 0 0);
+  --destructive: oklch(0.6 0.2 15);
+  --destructive-foreground: oklch(0.9 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.18 0.02 200);
+  --ring: oklch(0.75 0.18 270);
+  --chart-1: oklch(0.7 0.18 200);
+  --chart-2: oklch(0.75 0.18 85);
+  --chart-3: oklch(0.7 0.18 140);
+  --chart-4: oklch(0.7 0.18 280);
+  --chart-5: oklch(0.75 0.18 330);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.7 0.12 200);
+  --sidebar-primary-foreground: oklch(0.1 0 0);
+  --sidebar-accent: oklch(0.75 0.18 270);
+  --sidebar-accent-foreground: oklch(0.1 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.75 0.18 270);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Added mobile-specific optimizations */
+  /* Prevent zoom on input focus on iOS */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Improve touch targets for mobile */
+  @media (max-width: 768px) {
+    button,
+    [role="button"],
+    input,
+    textarea {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Smooth scrolling for better mobile experience */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Optimize for mobile viewport */
+  @supports (-webkit-touch-callout: none) {
+    .mobile-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+/* Added mobile-specific utility classes */
+@layer utilities {
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .mobile-vh {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  }
+
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+}
